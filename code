@@ -1,0 +1,44 @@
+#include<Servo.h>
+
+int servoPin=8;
+int servoPos1;
+int servoPos2;
+Servo myservo;
+
+
+
+void setup() {
+  Serial.begin(9600);
+  myservo.attach(servoPin); 
+
+}
+
+void loop() {
+  Serial.println("Enter degree from:");
+  while(Serial.available()==0){
+
+  }
+  servoPos1=Serial.parseInt();
+
+  while(Serial.available()>0){
+    Serial.read();
+  }
+
+  Serial.println("Enter degree till:");
+  while(Serial.available()==0){
+
+  }
+  servoPos2=Serial.parseInt();
+
+  for(int i=1;i<=20;i++){
+    myservo.write(servoPos1);
+    delay(350);
+    myservo.write(servoPos2);
+    delay(350);
+  }
+  while(1){
+    
+  }
+
+
+}
